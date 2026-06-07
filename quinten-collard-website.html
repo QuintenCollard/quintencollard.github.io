@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quinten Collard | Marketing & Communicatie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0f0f;
+  --paper:#f5f2ed;
+  --accent:#d4522a;
+  --accent2:#1c3f6e;
+  --muted:#7a7570;
+  --card:#fff;
+  --border:#e2ddd7;
+  --font-display:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:1.1rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+
+/* PAGES */
+.page{display:none;padding-top:60px;min-height:100vh}
+.page.active{display:block}
+
+/* ── OVER MIJ ── */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 60px)}
+.hero-left{padding:5rem 3rem 4rem 4rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border)}
+.hero-tag{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem}
+.hero-name{font-family:var(--font-display);font-weight:800;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1;letter-spacing:-.03em;margin-bottom:1.5rem}
+.hero-name em{color:var(--accent);font-style:normal}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:400px;margin-bottom:2.5rem;font-weight:300}
+.hero-contact{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2.5rem}
+.hero-contact a{font-size:.9rem;color:var(--accent2);text-decoration:none;font-weight:500}
+.hero-contact a:hover{text-decoration:underline}
+.btn{display:inline-block;padding:.75rem 1.75rem;background:var(--accent);color:#fff;font-family:var(--font-display);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .1s}
+.btn:hover{background:#b8421f;transform:translateY(-1px)}
+.btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+.btn-outline:hover{background:var(--accent);color:#fff}
+.hero-right{padding:5rem 4rem 4rem 3rem;display:flex;flex-direction:column;justify-content:center;gap:2rem}
+
+.info-block{padding:1.5rem;border:1px solid var(--border);background:var(--card)}
+.info-block h3{font-family:var(--font-display);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.tag-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{display:inline-block;padding:.3rem .8rem;background:var(--paper);border:1px solid var(--border);font-size:.82rem;color:var(--ink)}
+.tag.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* PROFIEL SECTIE */
+.profiel-section{padding:4rem 4rem;border-top:1px solid var(--border);background:var(--card)}
+.profiel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;margin-top:2rem}
+.profiel-card{padding:1.75rem;border:1px solid var(--border)}
+.profiel-card h4{font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:.75rem;color:var(--accent)}
+.profiel-card p,.profiel-card li{font-size:.9rem;color:var(--muted);line-height:1.7}
+.profiel-card ul{padding-left:1.1rem}
+.section-label{font-family:var(--font-display);font-weight:800;font-size:1.6rem;letter-spacing:-.02em}
+
+/* TIMELINE */
+.timeline-section{padding:4rem;border-top:1px solid var(--border)}
+.timeline{margin-top:2rem;display:flex;flex-direction:column;gap:0}
+.tl-item{display:grid;grid-template-columns:120px 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--border)}
+.tl-item:last-child{border-bottom:none}
+.tl-date{font-size:.82rem;color:var(--muted);font-weight:500;padding-top:.15rem}
+.tl-content h4{font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-bottom:.25rem}
+.tl-content p{font-size:.88rem;color:var(--muted)}
+.tl-content .tl-place{font-size:.8rem;color:var(--accent);font-weight:500;margin-bottom:.25rem}
+
+/* ── PORTFOLIO ── */
+.portfolio-hero{padding:5rem 4rem 3rem;border-bottom:1px solid var(--border)}
+.portfolio-hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-.03em;line-height:1}
+.portfolio-hero p{margin-top:1rem;font-size:1.05rem;color:var(--muted);max-width:500px;font-weight:300}
+.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.portfolio-item{padding:2.5rem;border-bottom:1px solid var(--border);border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background .2s}
+.portfolio-item:nth-child(even){border-right:none}
+.portfolio-item:hover{background:var(--card)}
+.pi-num{font-family:var(--font-display);font-size:3rem;font-weight:800;color:var(--border);line-height:1;margin-bottom:.75rem}
+.pi-category{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.5rem}
+.pi-title{font-family:var(--font-display);font-weight:700;font-size:1.15rem;margin-bottom:.75rem}
+.pi-desc{font-size:.88rem;color:var(--muted);line-height:1.6}
+.pi-soon{display:inline-block;margin-top:1rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper);padding:.25rem .6rem;border:1px solid var(--border)}
+.skills-strip{padding:3rem 4rem;background:var(--accent2);color:#fff;display:flex;align-items:center;gap:4rem}
+.skills-strip h3{font-family:var(--font-display);font-weight:700;font-size:1.1rem;white-space:nowrap;min-width:140px}
+.skills-tags{display:flex;flex-wrap:wrap;gap:.6rem}
+.s-tag{padding:.3rem .9rem;border:1px solid rgba(255,255,255,.3);font-size:.82rem;color:rgba(255,255,255,.9)}
+
+/* ── BLOG ── */
+.blog-hero{padding:5rem 4rem 3rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end}
+.blog-hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-.03em;line-height:1}
+.blog-hero p{font-size:.9rem;color:var(--muted);max-width:280px;text-align:right;font-weight:300}
+.blog-list{padding:0 4rem}
+.blog-post{padding:2.5rem 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:160px 1fr;gap:2rem;align-items:start}
+.blog-post:last-child{border-bottom:none}
+.bp-date{font-size:.82rem;color:var(--muted);font-weight:500;padding-top:.2rem}
+.bp-content h3{font-family:var(--font-display);font-weight:700;font-size:1.15rem;margin-bottom:.5rem;color:var(--ink)}
+.bp-content .bp-tag{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.4rem}
+.bp-content p{font-size:.9rem;color:var(--muted);line-height:1.65}
+.bp-coming{padding:3rem 4rem;background:var(--card);border-top:1px solid var(--border);text-align:center}
+.bp-coming p{color:var(--muted);font-size:.95rem}
+.bp-coming strong{font-family:var(--font-display);font-size:1.1rem;display:block;margin-bottom:.5rem;color:var(--ink)}
+
+/* FOOTER */
+footer{padding:2rem 4rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--paper)}
+footer p{font-size:.82rem;color:var(--muted)}
+footer a{font-size:.82rem;color:var(--accent);text-decoration:none;font-weight:500}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.page.active .hero-left,.page.active .hero-right,.page.active .portfolio-hero,.page.active .blog-hero{animation:fadeUp .5s ease both}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:3rem 1.5rem 2rem;border-right:none;border-bottom:1px solid var(--border)}
+  .hero-right{padding:2rem 1.5rem}
+  .profiel-grid{grid-template-columns:1fr}
+  .profiel-section,.timeline-section,.portfolio-hero,.blog-hero,.blog-list,.portfolio-grid{padding:2rem 1.5rem}
+  .portfolio-grid{grid-template-columns:1fr}
+  .portfolio-item{border-right:none}
+  .skills-strip{flex-direction:column;gap:1rem;padding:2rem 1.5rem}
+  .blog-post{grid-template-columns:1fr}
+  nav{padding:0 1rem}
+  .nav-links a{font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('over-mij')">Q<span>.</span>Collard</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('over-mij')" id="nav-over-mij" class="active">Over mij</a></li>
+    <li><a href="#" onclick="showPage('portfolio')" id="nav-portfolio">Portfolio</a></li>
+    <li><a href="#" onclick="showPage('blog')" id="nav-blog">Blog</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ OVER MIJ ══════════ -->
+<div class="page active" id="page-over-mij">
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Student Marketing &amp; Communicatie</div>
+      <h1 class="hero-name">Quinten<br><em>Collard</em></h1>
+      <p class="hero-sub">Gedreven student Graduaat Marketing- en Communicatiesupport aan AP Hogeschool Antwerpen. Op zoek naar een stageplek in de regio Brecht of Antwerpen.</p>
+      <div class="hero-contact">
+        <a href="mailto:quintencollard9@gmail.com">✉ quintencollard9@gmail.com</a>
+        <a href="tel:0468322693">☎ 0468/32.26.93</a>
+        <a href="https://linkedin.com/in/quinten-collard" target="_blank">🔗 linkedin.com/in/quinten-collard</a>
+      </div>
+      <a href="#" class="btn" onclick="showPage('portfolio')">Bekijk mijn portfolio →</a>
+    </div>
+    <div class="hero-right">
+      <div class="info-block">
+        <h3>Vaardigheden</h3>
+        <div class="tag-list">
+          <span class="tag accent">Social media</span>
+          <span class="tag accent">Campagnes</span>
+          <span class="tag">Canva</span>
+          <span class="tag">Klantcontact</span>
+          <span class="tag">Marktonderzoek</span>
+          <span class="tag">MS Office</span>
+          <span class="tag">Teamwork</span>
+          <span class="tag">Creatief denken</span>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>Talen</h3>
+        <div class="tag-list">
+          <span class="tag accent">Nederlands — moedertaal</span>
+          <span class="tag">Engels — goede kennis</span>
+          <span class="tag">Frans — basis</span>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>Op zoek naar</h3>
+        <p style="font-size:.9rem;color:var(--muted)">Stageplek WPL1 &amp; WPL2 · 3 dgn/week · Regio Brecht of Antwerpen · Marketing, social media of sales</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="profiel-section">
+    <div class="section-label">Wie ben ik?</div>
+    <div class="profiel-grid">
+      <div class="profiel-card">
+        <h4>Profiel</h4>
+        <p>Ik ben een enthousiaste 20-jarige student die mensen graag warm maakt voor een product of merk. Met een achtergrond in klantgericht werken en een stevig teamgevoel — voetbal since mijn zesde! — ben ik klaar om mee te draaien in een echte MARCOM-omgeving.</p>
+      </div>
+      <div class="profiel-card">
+        <h4>Opleiding</h4>
+        <ul>
+          <li>Graduaat Marketing- en Communicatiesupport<br><small>AP Hogeschool Antwerpen · 2024–heden</small></li>
+          <li style="margin-top:.75rem">Diploma Grootkeuken<br><small>VTI-Spijker Hoogstraten · 2019–2023</small></li>
+          <li style="margin-top:.75rem">Buitenlandse stage Letland<br><small>Keukenrestaurant · mei–juni 2025</small></li>
+        </ul>
+      </div>
+      <div class="profiel-card">
+        <h4>Interesses</h4>
+        <ul>
+          <li>Voetbal — KFC Sint-Job (eerste ploeg)</li>
+          <li>Koken &amp; culinaire experimenten</li>
+          <li>Social media &amp; digitale trends</li>
+          <li>Creatieve marketing campagnes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-section">
+    <div class="section-label">Werkervaring</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Okt 2025–heden</div>
+        <div class="tl-content">
+          <div class="tl-place">Restaurant Lust 99</div>
+          <h4>Keukenhulp</h4>
+          <p>Voorbereiding en service in de keuken, werken in teamverband.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2025–heden</div>
+        <div class="tl-content">
+          <div class="tl-place">Speeltuin Kikkerland</div>
+          <h4>Medewerker</h4>
+          <p>Klantcontact, toezicht en ondersteuning van bezoekers.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2023–2024</div>
+        <div class="tl-content">
+          <div class="tl-place">Chinees Restaurant Dikke Mee</div>
+          <h4>Barman</h4>
+          <p>Wekelijks klantbediening en drankbereiding (vrijdagavond).</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2022–2023</div>
+        <div class="tl-content">
+          <div class="tl-place">WZC Maria Brecht &amp; Spar</div>
+          <h4>Vakantiejob &amp; Winkelhulp</h4>
+          <p>Logistiek, keukenondersteuning en klantbediening.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Quinten Collard</p>
+    <a href="mailto:quintencollard9@gmail.com">Contacteer mij</a>
+  </footer>
+</div>
+
+<!-- ══════════ PORTFOLIO ══════════ -->
+<div class="page" id="page-portfolio">
+
+  <div class="portfolio-hero">
+    <h1>Mijn<br>Portfolio</h1>
+    <p>Een overzicht van projecten, opdrachten en ervaringen uit mijn opleiding Marketing- en Communicatiesupport.</p>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <div class="pi-num">01</div>
+      <div class="pi-category">Personal Branding</div>
+      <h3 class="pi-title">Portfolio PIO2</h3>
+      <p class="pi-desc">Volledig sollicitatieportfolio opgesteld: cv, motivatiebrief, netwerkcirkel, logboek en LinkedIn-profiel.</p>
+    </div>
+    <div class="portfolio-item">
+      <div class="pi-num">02</div>
+      <div class="pi-category">Social Media</div>
+      <h3 class="pi-title">Campagne-opdracht</h3>
+      <p class="pi-desc">Analyse en uitwerking van een social media campagne voor een fictief merk in het kader van de opleiding.</p>
+      <span class="pi-soon">Wordt aangevuld tijdens WPL</span>
+    </div>
+    <div class="portfolio-item">
+      <div class="pi-num">03</div>
+      <div class="pi-category">Communicatie</div>
+      <h3 class="pi-title">Groepsopdracht MARCOM</h3>
+      <p class="pi-desc">Samenwerking in groep aan een communicatieplan voor een echte organisatie.</p>
+      <span class="pi-soon">Wordt aangevuld tijdens WPL</span>
+    </div>
+    <div class="portfolio-item">
+      <div class="pi-num">04</div>
+      <div class="pi-category">Werkplekleren</div>
+      <h3 class="pi-title">Ervaringen WPL1</h3>
+      <p class="pi-desc">Projecten, taken en ervaringen opgedaan tijdens mijn eerste werkplekleren (3 dgn/week, 7 weken).</p>
+      <span class="pi-soon">Wordt aangevuld tijdens WPL1</span>
+    </div>
+  </div>
+
+  <div class="skills-strip">
+    <h3>Tools &amp; skills</h3>
+    <div class="skills-tags">
+      <span class="s-tag">Canva</span>
+      <span class="s-tag">MS Office</span>
+      <span class="s-tag">Instagram</span>
+      <span class="s-tag">LinkedIn</span>
+      <span class="s-tag">Facebook Ads</span>
+      <span class="s-tag">Google Analytics</span>
+      <span class="s-tag">WordPress</span>
+      <span class="s-tag">Copywriting</span>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Quinten Collard</p>
+    <a href="mailto:quintencollard9@gmail.com">Contacteer mij</a>
+  </footer>
+</div>
+
+<!-- ══════════ BLOG ══════════ -->
+<div class="page" id="page-blog">
+
+  <div class="blog-hero">
+    <h1>Mijn<br>Blog</h1>
+    <p>Wekelijkse reflecties en ervaringen tijdens mijn opleiding en werkplekleren.</p>
+  </div>
+
+  <div class="blog-list">
+    <div class="blog-post">
+      <div class="bp-date">Juni 2026</div>
+      <div class="bp-content">
+        <div class="bp-tag">Solliciteren</div>
+        <h3>Op zoek naar mijn eerste stageplek</h3>
+        <p>De zoektocht naar een stageplek voor WPL1 is begonnen! Ik contacteerde al drie bedrijven in de regio Brecht en Antwerpen: STATUZ, Bright Square en Rebel Agency. Rebel Agency spreekt mij het meest aan — hun 360°-aanpak en no-nonsense stijl passen perfect bij waar ik naartoe wil. De motivatiebrief is verstuurd, nu afwachten en fingers crossed!</p>
+      </div>
+    </div>
+    <div class="blog-post">
+      <div class="bp-date">Mei 2026</div>
+      <div class="bp-content">
+        <div class="bp-tag">Opleiding</div>
+        <h3>Wat ik leerde in PIO2</h3>
+        <p>In PIO2 werkte ik aan mijn professionele identiteit: wie ben ik, wat kan ik, wat wil ik? Ik stelde mijn cv op, maakte mijn LinkedIn-profiel aan en bracht mijn netwerk in kaart. Het was een eye-opener om te zien hoeveel mensen je eigenlijk al kent die je kunnen helpen bij het vinden van een stageplek.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bp-coming">
+    <strong>Meer blogposts komen eraan!</strong>
+    <p>Tijdens WPL1 en WPL2 vul ik deze blog wekelijks aan met mijn ervaringen op de werkvloer.</p>
+  </div>
+
+  <footer>
+    <p>© 2026 Quinten Collard</p>
+    <a href="mailto:quintencollard9@gmail.com">Contacteer mij</a>
+  </footer>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  window.scrollTo(0,0);
+  return false;
+}
+document.querySelectorAll('.nav-links a, .btn').forEach(a=>{
+  a.addEventListener('click',e=>e.preventDefault());
+});
+</script>
+</body>
+</html>
